@@ -33,20 +33,38 @@ class Document(HTMLParser):
 class ConversionTests(unittest.TestCase):
     def test_current_cv_content_and_links(self):
         source = (Path(__file__).resolve().parents[1] / "cv.tex").read_text()
-        document = Document(build_html(source))
-        self.assertEqual(document.links, re.findall(r"\\href\{([^}]+)\}", source))
+        rendered = build_html(source)
+        document = Document(rendered)
+        content_links = [link for link in document.links if not link.startswith("#")]
+        self.assertEqual(content_links, re.findall(r"\\href\{([^}]+)\}", source))
+        self.assertIn("#main-content", document.links)
+        for anchor in ("#summary", "#work-experience", "#technical-skills", "#projects",
+                       "#open-source-contributions", "#education", "#talks-workshops", "#community-leadership"):
+            self.assertIn(anchor, document.links)
         text = " ".join(" ".join(document.text).split())
         for phrase in (
             "Euiseo Cha", "Work Experience", "Technical Skills", "Open Source Contributions",
             "Backend development:", "Linux security automation:", "Platform design:",
-            "Network performance experiments:", "JSONL interfaces", "eight Linux container images",
+            "Network performance experiments:", "Hardware & network setup:",
+            "NVIDIA DGX Spark", "100G KREONET backbone", "JSONL interfaces", "eight Linux container images",
             "Kubernetes-based Platform as a Service (PaaS)", "Ixia-c/snappi", "Valkey",
-            "discordown (Team Project)", "On leave of absence", "MiniDebConf Korea 2026 Team",
+            "Debian Packaging", "TomoriLab/luksctl",
+            "discordown (Team Project)", "sched_ext (scx)", "Debian #1126281",
+            "Wonkwang University, Republic of Korea", "MiniDebConf Korea 2026 Team",
         ):
             self.assertIn(phrase, text)
-        self.assertEqual(build_html(source).count("<section "), 8)
-        self.assertEqual(build_html(source).count("<article "), 5)
-        self.assertEqual(build_html(source).count("<li>"), source.count("\\item "))
+        self.assertEqual(rendered.count("<section "), 8)
+        self.assertEqual(rendered.count('class="section-card"'), 8)
+        self.assertEqual(rendered.count("<article "), 7)
+        self.assertEqual(rendered.count('class="contact-item"'), 7)
+        self.assertEqual(rendered.count("<li>"), source.count("\\item "))
+        self.assertIn("https://disclosures.ubuntu-kr.org/organizers/gen8/", content_links)
+        self.assertIn("https://github.com/TomoriLab/luksctl", content_links)
+        self.assertIn('<section aria-labelledby="education"><h2 id="education">Education</h2><div class="section-card"><article class="entry">', rendered)
+        self.assertIn("WantedSansVariable.min.css", rendered)
+        self.assertIn('class="topbar no-print"', rendered)
+        self.assertIn('class="print-button"', rendered)
+        self.assertIn('class="section-nav-mobile no-print"', rendered)
 
     def test_nested_formatting_and_escaping(self):
         self.assertEqual(render(r"\textbf{A \textit{B \& C}} <script>"),

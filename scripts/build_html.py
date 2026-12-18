@@ -86,13 +86,22 @@ class Parser:
             elif command == "cvname":
                 output.append(f"<h1>{render(self.group())}</h1>")
             elif command == "cvcontact":
-                output.append(f'<div class="contact">{render(self.group())}</div>')
+                raw_contact = self.group()
+                parts = re.split(r"\\\\|\\;\s*\|\s*\\;|\s+\|\s+", raw_contact)
+                items = [render(part) for part in parts if part.strip()]
+                contact_html = "".join(f'<span class="contact-item">{item}</span>' for item in items)
+                output.append(f'<div class="contact">{contact_html}</div>')
             elif command == "cventry":
                 title, organization, location, dates, items = [self.group() for _ in range(5)]
                 output.append('<article class="entry">'
                               f'<div class="entry-header"><h3>{render(title)}</h3><span class="dates">{render(dates)}</span></div>'
                               f'<div class="entry-meta"><span>{render(organization)}</span><span>{render(location)}</span></div>'
                               f'<ul>{render(items, list_items=True)}</ul></article>')
+            elif command == "cveducation":
+                degree, institution, dates = [self.group() for _ in range(3)]
+                output.append('<article class="entry">'
+                              f'<div class="entry-header"><h3>{render(degree)}</h3><span class="dates">{render(dates)}</span></div>'
+                              f'<div class="entry-meta"><span>{render(institution)}</span></div></article>')
             elif command == "cvskill":
                 output.append(f'<p><strong>{render(self.group())}</strong>: {render(self.group())}</p>')
             elif command == "item":
@@ -209,7 +218,8 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
         raise ConversionError("Expected a CV name")
     name = plain_text(name_match.group(1))
     description = f"Curriculum vitae of {name}."
-    output = [f'<div class="cv"><header>{header}</header><main>']
+    nav_items = []
+    section_blocks = []
     for index, section in enumerate(sections):
         parser = Parser(body)
         parser.position = section.end() - 1
@@ -221,11 +231,41 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
         if not re.search(r"<(ul|article|p)\b", content):
             content = f"<p>{content}</p>"
         identifier = re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub(r"<[^>]+>", "", heading)).lower()).strip("-")
-        output.append(f'<section aria-labelledby="{identifier}"><h2 id="{identifier}">{heading}</h2>{content}</section>')
-    output.append("</main></div>")
+        nav_items.append(f'<a href="#{identifier}">{heading}</a>')
+        section_blocks.append(
+            f'<section aria-labelledby="{identifier}">'
+            f'<h2 id="{identifier}">{heading}</h2>'
+            f'<div class="section-card">{content}</div></section>'
+        )
+    nav_links = "".join(nav_items)
+    desktop_nav = (f'<nav class="section-nav" aria-label="CV sections">{nav_links}</nav>'
+                   if nav_items else "")
+    mobile_nav = (
+        f'<details class="section-nav-mobile no-print"><summary>Sections</summary>'
+        f'<nav aria-label="CV sections">{nav_links}</nav></details>'
+        if nav_items else ""
+    )
+    topbar = (
+        '<div class="topbar no-print"><div class="topbar-inner">'
+        f'<a class="topbar-brand" href="#top">{html.escape(name)}</a>'
+        f'{desktop_nav}'
+        '<button type="button" class="print-button" onclick="window.print()">Print / PDF</button>'
+        '</div></div>'
+    )
+    output = [
+        '<a class="skip-link no-print" href="#main-content">Skip to content</a>',
+        topbar,
+        f'<div class="cv" id="top"><header class="hero">{header}{mobile_nav}</header><main id="main-content">',
+        *section_blocks,
+        "</main></div>",
+    ]
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            + social_metadata(name, description, site_url) + '<link rel="stylesheet" href="styles.css">'
+            + social_metadata(name, description, site_url)
+            + '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous">'
+            '<link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
+            '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
+            '<link rel="stylesheet" href="styles.css">'
             '</head><body>' + "\n".join(output) + '</body></html>\n')
 
 

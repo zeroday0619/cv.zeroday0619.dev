@@ -11,7 +11,7 @@ docker compose up --build -d
 ```
 
 Open <http://localhost:8080>. The container runs as an unprivileged user,
-with a read-only filesystem and an HTTP health check. Python 3.13 serves
+with a read-only filesystem and an HTTP health check. Python 3.15 serves
 the generated static files on container port 8080.
 
 The default host binding is `127.0.0.1`. To expose the server on all host
@@ -89,10 +89,10 @@ References: [Open Graph protocol](https://ogp.me/),
 [Bluesky website cards](https://docs.bsky.app/docs/advanced-guides/posts#website-card-embeds).
 
 ## PDF build
-- Recommended: `latexmk`
+- Recommended: `latexmk` (`-xelatex` uses Wanted Sans when installed locally; `-pdf` falls back to Latin Modern)
 
 ```bash
-latexmk -pdf cv.tex
+latexmk -xelatex cv.tex
 ```
 
 ## Clean

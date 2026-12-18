@@ -1,4 +1,4 @@
-FROM python:3.13-alpine AS builder
+FROM python:3.15-alpine AS builder
 WORKDIR /build
 ARG CV_SITE_URL=https://cv.zeroday0619.dev/
 COPY cv.tex ./cv.tex
@@ -8,7 +8,7 @@ COPY web/og-image.png ./web/og-image.png
 RUN python scripts/build_html.py --source cv.tex --output dist/index.html --site-url "$CV_SITE_URL" \
     && cp web/styles.css web/og-image.png dist/
 
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 WORKDIR /site
 RUN addgroup -S cv && adduser -S -G cv cv
 COPY --from=builder /build/dist/ /site/
