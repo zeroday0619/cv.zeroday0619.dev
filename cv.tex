@@ -62,6 +62,16 @@
   \textit{#2}\par
 }
 
+% Grouped list with heading and bullets
+\newcommand{\cvgroup}[2]{%
+  \textbf{#1}\nopagebreak
+  \vspace{-3pt}
+  \begin{itemize}[topsep=1pt,itemsep=1pt]
+    #2
+  \end{itemize}
+  \vspace{1pt}
+}
+
 \begin{document}
 
 % ===== Header =====
@@ -138,13 +148,15 @@ Software and infrastructure engineer working across Python, Rust, and Linux syst
 \end{itemize}
 
 \section*{Community \& Leadership}
-\begin{itemize}
+\cvgroup{Ubuntu}{
   \item Ubuntu Member
   \item Ubuntu Korea Community -- Community Moderation Team (\href{https://disclosures.ubuntu-kr.org/organizers/gen8/}{Forum Moderator})
   \item UbuCon Korea 2026 Organizer
-  \item MiniDebConf Korea 2026 Team
   \item UbuCon Korea 2025 Organizer
+}
+\cvgroup{Debian}{
+  \item MiniDebConf Korea 2026 Team
   \item MiniDebConf Busan 2025 Team
-\end{itemize}
+}
 
 \end{document}

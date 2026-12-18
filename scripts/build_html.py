@@ -102,6 +102,11 @@ class Parser:
                 output.append('<article class="entry">'
                               f'<div class="entry-header"><h3>{render(degree)}</h3><span class="dates">{render(dates)}</span></div>'
                               f'<div class="entry-meta"><span>{render(institution)}</span></div></article>')
+            elif command == "cvgroup":
+                heading, items = self.group(), self.group()
+                output.append('<article class="entry">'
+                              f'<div class="entry-header"><h3>{render(heading)}</h3></div>'
+                              f'<ul>{render(items, list_items=True)}</ul></article>')
             elif command == "cvskill":
                 output.append(f'<p><strong>{render(self.group())}</strong>: {render(self.group())}</p>')
             elif command == "item":
