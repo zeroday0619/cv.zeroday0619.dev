@@ -46,7 +46,7 @@ class ConversionTests(unittest.TestCase):
             "Euiseo Cha", "Work Experience", "Technical Skills", "Open Source Contributions",
             "Backend development:", "Linux security automation:", "Platform design:",
             "Network performance experiments:", "Hardware & network setup:",
-            "NVIDIA DGX Spark", "100G KREONET backbone", "JSONL interfaces", "eight Linux container images",
+            "NVIDIA DGX Spark", "100G KREONET backbone", "basic vLLM environment", "JSONL interfaces", "eight Linux container images",
             "Kubernetes-based Platform as a Service (PaaS)", "Ixia-c/snappi", "Valkey",
             "Debian Packaging", "TomoriLab/luksctl",
             "discordown (Team Project)", "sched_ext (scx)", "Debian #1126281",

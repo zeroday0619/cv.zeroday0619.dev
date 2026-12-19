@@ -2,7 +2,7 @@
 % Compile: latexmk -xelatex cv.tex (uses Wanted Sans if installed) or latexmk -pdf cv.tex
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[a4paper,vmargin=0.58in,hmargin=0.7in]{geometry}
+\usepackage[a4paper,vmargin=0.55in,hmargin=0.7in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -97,7 +97,7 @@ Software and infrastructure engineer working across Python, Rust, and Linux syst
   \item \textbf{Linux security automation:} Developed assessment and remediation workflows based on KISA CCE Linux criteria (U-01--U-67). Separated evidence collection and policy compilation from transactional remediation through JSONL interfaces, with post-scan verification and rollback. Validated selected changes, idempotent reapplication, and restoration across eight Linux container images.
   \item \textbf{Platform design:} Designed a Kubernetes-based Platform as a Service (PaaS) system, with Kubernetes/RKE2 infrastructure work supporting the design.
   \item \textbf{Network performance experiments:} Built reproducible Ixia-c/snappi workflows for transparent-bridge firewall benchmarking. Automated environment inventory, traffic generation, metric collection, and experiment reporting; analyzed packet loss using NIC receive-resource counters and Ethernet flow-control behavior.
-  \item \textbf{Hardware \& network setup:} Set up NVIDIA DGX Spark and integrated its ConnectX network interface with the 100G KREONET backbone network.
+  \item \textbf{Hardware \& network setup:} Set up NVIDIA DGX Spark, integrated its ConnectX network interface with the 100G KREONET backbone network, and configured a basic vLLM environment for research use.
 }
 
 \section*{Technical Skills}
