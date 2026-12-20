@@ -279,7 +279,7 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
             + '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous">'
             '<link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
             '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
-            '<link rel="stylesheet" href="styles.css?v=2">'
+            '<link rel="stylesheet" href="styles.css?v=3">'
             '</head><body>' + "\n".join(output) + '</body></html>\n')
 
 
