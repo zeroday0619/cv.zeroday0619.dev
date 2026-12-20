@@ -3,10 +3,11 @@ WORKDIR /build
 ARG CV_SITE_URL=https://cv.zeroday0619.dev/
 COPY cv.tex ./cv.tex
 COPY scripts/build_html.py ./scripts/build_html.py
+COPY web/print.js ./web/print.js
 COPY web/styles.css ./web/styles.css
 COPY web/og-image.png ./web/og-image.png
 RUN python scripts/build_html.py --source cv.tex --output dist/index.html --site-url "$CV_SITE_URL" \
-    && cp web/styles.css web/og-image.png dist/
+    && cp web/print.js web/styles.css web/og-image.png dist/
 
 FROM python:3.15-alpine
 WORKDIR /site

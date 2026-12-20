@@ -254,12 +254,21 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
         '<div class="topbar no-print"><div class="topbar-inner">'
         f'<a class="topbar-brand" href="#top">{html.escape(name)}</a>'
         f'{desktop_nav}'
-        '<button type="button" class="print-button" onclick="window.print()">Print / PDF</button>'
+        '<button type="button" class="print-button" aria-haspopup="dialog">Print / PDF</button>'
         '</div></div>'
     )
     output = [
         '<a class="skip-link no-print" href="#main-content">Skip to content</a>',
         topbar,
+        '<dialog id="options" class="no-print" aria-labelledby="print-title">'
+        '<form><h2 id="print-title">Phone number for print / PDF</h2>'
+        '<label><input type="radio" name="country" value="US" checked> US</label> '
+        '<label><input type="radio" name="country" value="KR"> KR</label>'
+        '<div hidden id="pin"><p>Enter your 8-digit PIN</p>'
+        '<output></output><div id="keypad"></div></div>'
+        '<p role="alert"></p><button type="button">Cancel</button> '
+        '<button type="submit">Print / PDF</button></form></dialog>'
+        '<script defer src="print.js"></script>',
         f'<div class="cv" id="top"><header class="hero">{header}{mobile_nav}</header><main id="main-content">',
         *section_blocks,
         "</main></div>",

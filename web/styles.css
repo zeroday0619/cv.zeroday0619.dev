@@ -561,3 +561,31 @@ code {
   a { color: inherit; text-decoration: none; }
   @page { size: A4; margin: 16mm; }
 }
+
+#options {
+  background: var(--surface-primary);
+  color: var(--label-primary);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  max-width: min(90vw, 26rem);
+  margin: auto;
+}
+#options::backdrop { background: rgb(0 0 0 / 45%); }
+#options h2 { margin: 0 0 1rem; }
+#options label { margin-right: 1rem; }
+#options button { padding: .5rem .9rem; border-radius: .5rem; cursor: pointer; }
+#options button[type="submit"] { background: var(--accent); color: white; }
+@media screen { .print-only { display: none !important; } }
+@media print {
+  .contact { grid-template-columns: 1fr 1fr; font-size: 9pt; }
+  .contact .contact-item { padding: .15rem 0; }
+  .contact-item a { text-decoration: underline; }
+  .contact-item strong { white-space: nowrap; }
+}
+#pin { margin: 1rem 0; text-align: center; }
+#pin output { display: block; letter-spacing: .35em; margin: .75rem 0; }
+#keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+#keypad button { min-height: 44px; font-size: 1rem; }
+#options button:disabled { opacity: .5; cursor: default; }
+#options [role="alert"] { margin: .75rem 0; }

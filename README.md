@@ -41,7 +41,7 @@ Python 3.10 or later is required for the builder.
 
 ```bash
 python3 scripts/build_html.py --source cv.tex --output dist/index.html
-cp web/styles.css web/og-image.png dist/
+cp web/print.js web/styles.css web/og-image.png dist/
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
