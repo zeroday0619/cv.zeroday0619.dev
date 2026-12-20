@@ -268,7 +268,7 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
         '<output></output><div id="keypad"></div></div>'
         '<p role="alert"></p><button type="button">Cancel</button> '
         '<button type="submit">Print / PDF</button></form></dialog>'
-        '<script defer src="print.js"></script>',
+        '<script defer src="print.js?v=2"></script>',
         f'<div class="cv" id="top"><header class="hero">{header}{mobile_nav}</header><main id="main-content">',
         *section_blocks,
         "</main></div>",
@@ -279,7 +279,7 @@ def build_html(source, site_url="https://cv.zeroday0619.dev/"):
             + '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous">'
             '<link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
             '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">'
-            '<link rel="stylesheet" href="styles.css">'
+            '<link rel="stylesheet" href="styles.css?v=2">'
             '</head><body>' + "\n".join(output) + '</body></html>\n')
 
 

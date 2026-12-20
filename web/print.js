@@ -10,15 +10,15 @@ const message = form.querySelector('[role="alert"]');
 const phone = document.querySelector('.contact a[href^="tel:"]');
 let generation = 0;
 
-for (const link of document.querySelectorAll('.contact a[href^="https:"]')) {
-  const label = document.createElement("span");
-  label.className = "no-print";
-  label.textContent = link.textContent;
-  const url = document.createElement("span");
-  url.className = "print-only";
-  url.textContent = link.href;
-  link.replaceChildren(label, url);
-}
+const profiles = Array.from(document.querySelectorAll('.contact a[href^="https:"]'),
+  link => ({ link, label: link.textContent }));
+
+window.addEventListener("beforeprint", () => {
+  for (const { link } of profiles) link.textContent = link.href;
+});
+window.addEventListener("afterprint", () => {
+  for (const { link, label } of profiles) link.textContent = label;
+});
 
 async function decryptPhone(secret) {
   // The payload contains a 16-byte salt, 12-byte IV and authenticated ciphertext.
